@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Snaptube Account</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Profile Section -->
+  <ion-card class="profile-card ion-text-center">
+    <ion-card-header>
+      <ion-avatar class="profile-avatar">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzv5ke1_Ahm9SF9pgay2hzc2DJsbvjJk9-aA&s" alt="Profile Picture" />
+      </ion-avatar>
+      <ion-card-title>OlipSteamer</ion-card-title>
+      <ion-card-subtitle>@olipsteamer69</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="fill" fill="outline" color="primary">
+        Manage Account
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Subscription / Premium Section -->
+  <ion-card color="warning" class="ion-text-center premium-card">
+    <ion-card-header>
+      <ion-card-title>Snaptube Premium</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Enjoy ad-free experience, downloads, and exclusive features.</p>
+      <ion-button expand="block" color="dark">
+        Upgrade Now
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+<ion-list lines="none" class="account-options">
+  <ion-item button class="option-card">
+    <ion-icon slot="start" name="person-outline" class="option-icon profile"></ion-icon>
+    <ion-label>
+      <h2>Profile Settings</h2>
+      <p>Change your personal info, avatar, and account details</p>
+    </ion-label>
+  </ion-item>
+  <ion-item button class="option-card">
+    <ion-icon slot="start" name="notifications-outline" class="option-icon notifications"></ion-icon>
+    <ion-label>
+      <h2>Notifications</h2>
+      <p>Manage push notifications and alerts</p>
+    </ion-label>
+  </ion-item>
+  <ion-item button class="option-card">
+    <ion-icon slot="start" name="shield-checkmark-outline" class="option-icon privacy"></ion-icon>
+    <ion-label>
+      <h2>Privacy & Security</h2>
+      <p>Control account privacy and security settings</p>
+    </ion-label>
+  </ion-item>
+  <ion-item button class="option-card">
+    <ion-icon slot="start" name="help-outline" class="option-icon help"></ion-icon>
+    <ion-label>
+      <h2>Help & Support</h2>
+      <p>Get assistance and FAQs</p>
+    </ion-label>
+  </ion-item>
+</ion-list>
+
+<ion-button expand="block" color="danger" class="signout-btn ion-text">Sign Out</ion-button>
+
+</ion-content>

@@ -1,0 +1,70 @@
+ion-content {
+  --background: #121212;
+  color: #e0e0e0;
+}
+
+.section {
+  margin: 12px;
+  background: #1f1f1f;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.section-header {
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #999;
+  text-transform: uppercase;
+  background: #181818;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+ion-item {
+  --background: #1f1f1f;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --min-height: 56px;
+  --border-color: #2a2a2a;
+}
+
+ion-item h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #e0e0e0;
+}
+
+ion-item p {
+  margin-top: 3px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+ion-icon[slot="start"] {
+  font-size: 22px;
+  color: #ccc;
+  margin-right: 12px;
+}
+
+ion-icon[name='chevron-forward'] {
+  font-size: 18px;
+  color: #777;
+}
+
+ion-toggle {
+  --background: #444;
+  --background-checked: #ff3b30;
+  --handle-background: #fff;
+}
+
+ion-note {
+  font-size: 12px;
+  color: #888;
+}
+
+ion-item:active {
+  --background: #2a2a2a;
+}

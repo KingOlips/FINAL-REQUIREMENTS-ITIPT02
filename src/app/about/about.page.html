@@ -1,0 +1,74 @@
+<ion-header [translucent]="true">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button></ion-back-button>
+      </ion-buttons>
+      <ion-title>About</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true">
+    <ion-header collapse="condense">
+      <ion-toolbar>
+        <ion-title size="large">About</ion-title>
+      </ion-toolbar>
+    </ion-header>
+
+
+    <div class="hero-section">
+      <div class="brand-logo">
+        <span class="brand-primary">Snap</span><span class="brand-accent">Tube</span>
+      </div>
+      <h1>Our mission is to give everyone a voice and show them the world.</h1>
+      <p>
+        SnapTube is a video platform each other's stories.
+      </p>
+    </div>
+
+    <div class="stats-section">
+      <div class="stat">
+        <div class="number">{{ stats.totalVideos }}</div>
+        <div class="label">Videos uploaded</div>
+      </div>
+      <div class="stat">
+        <div class="number">{{ stats.totalUsers }}</div>
+        <div class="label">Active users</div>
+      </div>
+      <div class="stat">
+        <div class="number">{{ stats.totalViews }}</div>
+        <div class="label">Views per day</div>
+      </div>
+      <div class="stat">
+        <div class="number">{{ stats.countries }}</div>
+        <div class="label">Countries reached</div>
+      </div>
+    </div>
+
+    <div class="about-section">
+      <h2>About SnapTube</h2>
+      <p>
+        Founded in {{ companyInfo.founded }}, SnapTube was created with the belief that everyone deserves to be seen.
+      </p>
+      <div class="company-details">
+        <div><strong>Headquarters:</strong> {{ companyInfo.headquarters }}</div>
+        <div><strong>Employees:</strong> {{ companyInfo.employees }}</div>
+      </div>
+    </div>
+
+  </ion-content>
+
+  <ion-footer>
+    <ion-toolbar>
+      <div class="footer-content">
+        <div class="footer-links">
+          <p>Privacy Policy</p>
+          <p>Terms of Service</p>
+          <p>Contact Us</p>
+        </div>
+        <div class="footer-copy">
+          &copy; 2025 SnapTube. All rights reserved.
+        </div>
+      </div>
+    </ion-toolbar>
+  </ion-footer>
+

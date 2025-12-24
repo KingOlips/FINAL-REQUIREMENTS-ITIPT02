@@ -1,0 +1,7 @@
+{
+  "name": "Snap",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,198 @@
+<ion-menu contentId="main-content">
+  <ion-header>
+    <ion-toolbar>
+      <ion-buttons slot="end">
+        <ion-chip class="Acc_Chip">
+          <ion-avatar>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzv5ke1_Ahm9SF9pgay2hzc2DJsbvjJk9-aA&s" />
+          </ion-avatar>
+          <ion-label>OlipSteamer</ion-label>
+        </ion-chip>
+      </ion-buttons>
+      <ion-title>SnapTube</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content>
+    <ion-list lines="none">
+      <ion-item button="true" [routerLink]="['/home']">
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        <ion-label style="text-align: center;">Home</ion-label>
+      </ion-item>
+      <ion-item button="true" [routerLink]="['/settings']">
+        <ion-icon name="settings-outline" slot="start"></ion-icon>
+        <ion-label style="text-align: center;">Settings</ion-label>
+      </ion-item> 
+      <ion-item button="true" [routerLink]="['/about']">
+        <ion-icon name="information-circle-outline" slot="start"></ion-icon>  
+        <ion-label style="text-align: center;">About</ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-content>
+</ion-menu>
+
+<div id="main-content" class="ion-page">
+  <ion-header>
+    <ion-toolbar class="app-toolbar">
+      <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+      <ion-title>
+        <div class="brand">
+          <span class="brand-primary">Snap</span><span class="brand-accent">Tube</span>
+        </div>
+      </ion-title>
+      <ion-buttons slot="end" class="toolbar-actions">
+        <ion-chip class="create-chip">
+          <ion-icon class="plus" name="add-outline" size="small"></ion-icon>
+          <ion-label>Create</ion-label>
+        </ion-chip>
+        <ion-button id="open-sesame" fill="clear" class="sis" aria-label="Notifications">
+          <ion-icon name="notifications-outline" size="large"></ion-icon>
+        </ion-button>
+        <ion-button fill="clear" id="open-account">
+          <ion-avatar class="user-contain">
+            <ion-img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzv5ke1_Ahm9SF9pgay2hzc2DJsbvjJk9-aA&s"></ion-img>
+          </ion-avatar>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+
+    <ion-popover trigger="open-account" #accountPopover side="bottom" alignment="end">
+      <ng-template>
+        <ion-content class="account-popover">
+          <ion-item lines="none">
+            <ion-avatar slot="start">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzv5ke1_Ahm9SF9pgay2hzc2DJsbvjJk9-aA&s" />
+            </ion-avatar>
+            <ion-label>
+              <h2>OlipSteamer</h2>
+              <p>View your channel</p>
+            </ion-label>
+          </ion-item>
+          <ion-list>
+            <ion-item button [routerLink]="['/snaptube-account']" (click)="accountPopover.dismiss()">
+              <ion-icon name="person-outline" slot="start"></ion-icon>
+              <ion-label>Account</ion-label>
+            </ion-item>
+            <!-- LOGIN TRIGGER -->
+            <ion-item button (click)="loginModal?.present(); accountPopover.dismiss()">
+              <ion-icon name="log-in-outline" slot="start"></ion-icon>
+              <ion-label>Log in</ion-label>
+            </ion-item>
+            <ion-item button [routerLink]="['/settings']" (click)="accountPopover.dismiss()">
+              <ion-icon name="settings-outline" slot="start"></ion-icon>
+              <ion-label>Settings</ion-label>
+            </ion-item>
+          </ion-list>
+        </ion-content>
+      </ng-template>
+    </ion-popover>
+
+    <ion-toolbar class="secondary-toolbar">
+      <ion-searchbar placeholder="Search videos, creators, sounds" (ionInput)="searchVideo($event)"></ion-searchbar>
+    </ion-toolbar>
+
+    <ion-modal #modal trigger="open-sesame" [canDismiss]="canDismiss">
+      <ng-template>
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>Notifications</ion-title>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content class="ion-padding">
+          <p>No new notifications</p>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+  </ion-header>
+
+  <!-- LOGIN MODAL -->
+  <ion-modal #loginModal [canDismiss]="true">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title class="ion-text-center">Log in</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="loginModal?.dismiss()">
+            <ion-icon name="close"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding login-content">
+      <div class="ion-text-center">
+        <h2>Welcome Back!</h2>
+        <p>Log in to continue watching your favorite videos.</p>
+      </div>
+
+      <!-- Username input -->
+      <ion-input [(ngModel)]="username" label="Username" labelPlacement="floating" fill="outline" class="login-input-field"></ion-input>
+      <br>
+
+      <!-- Password input -->
+      <ion-input [(ngModel)]="password" type="password" label="Password" labelPlacement="floating" fill="outline" class="login-input-field"></ion-input>
+      <br>
+      <ion-button expand="block" class="login-btn" (click)="login()" color="danger ">Log in</ion-button>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+
+  <ion-modal #videoModal [isOpen]="isVideoModalOpen" (didDismiss)="isVideoModalOpen = false" class="video-modal">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar class="modal-toolbar">
+          <ion-buttons slot="start">
+            <ion-button (click)="videoModal.dismiss()">
+              <ion-icon name="close"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+          <ion-title>{{ selectedVideo?.title }}</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="modal-content">
+        <div class="video-player-container">
+          <video #videoPlayer class="video-player" [src]="selectedVideo?.path" controls></video>
+        </div>
+        <div class="video-details">
+          <h2>{{ selectedVideo?.title }}</h2>
+          <p class="channel-info">{{ selectedVideo?.channel }}</p>
+          <p class="video-stats">{{ selectedVideo?.views }} views • {{ selectedVideo?.uploadedAt }}</p>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-content class="home-content" fullscreen>
+    <div class="videos-container">
+      <div class="video-grid">
+        <div *ngFor="let video of filteredVideos" class="video-card" (click)="openVideoModal(video)">
+          <div class="video-thumbnail">
+            <video>
+              <source [src]="video.path" type="video/mp4">
+            </video>
+            <div class="overlay">
+              <ion-icon name="play-circle" class="play-icon"></ion-icon>
+            </div>
+            <div class="duration">{{ video.duration }}</div>
+          </div>
+          <div class="video-info">
+            <div class="info-header">
+              <ion-avatar class="channel-avatar">
+                <img [src]="video.channelAvatar" />
+              </ion-avatar>
+              <div class="info-text">
+                <h3>{{ video.title }}</h3>
+                <p class="channel-name">{{ video.channel }}</p>
+                <p class="video-meta">{{ video.views }} views • {{ video.uploadedAt }}</p>
+              </div>
+              <ion-button fill="clear" class="menu-btn">
+                <ion-icon name="ellipsis-horizontal"></ion-icon>
+              </ion-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ion-content>
+</div>
